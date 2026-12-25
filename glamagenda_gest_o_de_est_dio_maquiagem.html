@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitória Camilli Makeup — Gestão & Agenda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Cormorant Garamond', 'serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#F6FAFA',
+                            100: '#EBF3F3',
+                            200: '#D4E6E5',
+                            300: '#B5D3D1',
+                        },
+                        kohll: {
+                            500: '#40B5AD',
+                            600: '#2E8F88',
+                            700: '#1F6661',
+                        },
+                        studio: {
+                            950: '#0E1717',
+                            900: '#152222',
+                            800: '#1F3130',
+                            700: '#2C4442',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(64, 181, 173, 0.35); border-radius: 9999px; }
+        .glass-panel { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up { animation: fadeUp 0.25s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-ivory-50 text-stone-800 dark:bg-studio-950 dark:text-ivory-50 font-sans antialiased transition-colors duration-200">
+
+    <div class="min-h-screen flex flex-col lg:flex-row">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-68 bg-white dark:bg-studio-900 border-r border-ivory-200 dark:border-studio-800 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-0 transition-transform duration-300 ease-in-out flex flex-col justify-between">
+            <div>
+                <!-- Marca -->
+                <div class="h-16 flex items-center justify-between px-6 border-b border-ivory-200 dark:border-studio-800">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-kohll-600 to-kohll-500 flex items-center justify-center text-white shadow-lg shadow-kohll-600/25">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif font-bold text-lg tracking-tight block leading-none text-stone-900 dark:text-ivory-50">Vitória Camilli</span>
+                            <span class="text-[10px] uppercase tracking-widest text-kohll-600 dark:text-kohll-500 font-semibold">Makeup & Noivas</span>
+                        </div>
+                    </div>
+                    <button id="close-sidebar" class="lg:hidden p-1.5 rounded-lg text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- Navegação -->
+                <nav class="p-4 space-y-1.5">
+                    <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 transition-all">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                        Dashboard & Insights
+                    </button>
+                    <button data-tab="agenda" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800 transition-all">
+                        <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                        Agenda & Alertas
+                    </button>
+                    <button data-tab="clients" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800 transition-all">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                        Clientes (Lista & Histórico)
+                    </button>
+                    <button data-tab="services" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800 transition-all">
+                        <i data-lucide="palette" class="w-5 h-5"></i>
+                        Pacotes & Serviços
+                    </button>
+                    <button data-tab="finance" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800 transition-all">
+                        <i data-lucide="coins" class="w-5 h-5"></i>
+                        Caixa & Sinais
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Rodapé Sidebar -->
+            <div class="p-4 border-t border-ivory-200 dark:border-studio-800 space-y-3">
+                <div class="p-3.5 rounded-2xl bg-ivory-100 dark:bg-studio-800/80 border border-ivory-200 dark:border-studio-700/60">
+                    <div class="flex items-center justify-between text-xs mb-1.5">
+                        <span class="text-stone-500 dark:text-stone-400 font-medium">Lembretes no Celular</span>
+                        <span id="notif-status-badge" class="font-bold text-kohll-600 dark:text-kohll-500">Ativo</span>
+                    </div>
+                    <button onclick="exportAllToICS()" class="w-full py-2 px-3 rounded-xl bg-white dark:bg-studio-900 border border-ivory-200 dark:border-studio-700 hover:border-kohll-500 text-xs font-semibold text-stone-700 dark:text-ivory-100 flex items-center justify-center gap-1.5 transition-all cursor-pointer">
+                        <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-kohll-600"></i>
+                        Sincronizar Google Agenda
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="theme-toggle" class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs font-semibold bg-ivory-100 dark:bg-studio-800 text-stone-700 dark:text-ivory-100 hover:bg-ivory-200 dark:hover:bg-studio-700 transition-colors cursor-pointer">
+                        <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-kohll-500"></i>
+                        <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-kohll-600"></i>
+                        <span id="theme-label">Modo Noturno</span>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay Mobile -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <main class="flex-1 flex flex-col min-w-0">
+
+            <!-- HEADER -->
+            <header class="h-16 bg-white/85 dark:bg-studio-900/85 glass-panel border-b border-ivory-200 dark:border-studio-800 sticky top-0 z-20 px-4 sm:px-8 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="open-sidebar" class="lg:hidden p-2 rounded-xl text-stone-600 dark:text-stone-300 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <h1 id="page-title" class="text-lg sm:text-xl font-serif font-bold tracking-tight">Dashboard & Insights</h1>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 hidden sm:block">Estúdio Vitória Camilli • Jardim Mercedes, Limeira - SP</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="requestNotificationPermission()" title="Ativar Alertas no Celular" class="flex items-center gap-1.5 bg-ivory-100 dark:bg-studio-800 hover:bg-ivory-200 dark:hover:bg-studio-700 text-stone-700 dark:text-ivory-100 text-xs font-semibold px-3 py-2.5 rounded-xl border border-ivory-200 dark:border-studio-700 transition-all cursor-pointer">
+                        <i data-lucide="bell-ring" class="w-4 h-4 text-kohll-600 dark:text-kohll-500"></i>
+                        <span class="hidden md:inline">Ativar Alertas</span>
+                    </button>
+
+                    <button onclick="openAppointmentModal()" class="flex items-center gap-2 bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 active:scale-95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg shadow-kohll-600/25 transition-all cursor-pointer">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span>Novo Horário</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ÁREA DE ABAS -->
+            <div class="p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6 flex-1">
+
+                <!-- ================= ABA 1: DASHBOARD & INSIGHTS ================= -->
+                <section id="tab-dashboard" class="tab-content space-y-6 animate-fade-up">
+
+                    <!-- Central de Alertas Inteligentes (Hoje e Amanhã) -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-kohll-500/15 via-white to-ivory-50 dark:from-kohll-600/20 dark:via-studio-900 dark:to-studio-900 p-5 rounded-3xl border border-kohll-500/30 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kohll-600 dark:text-kohll-500">
+                                    <i data-lucide="alarm-clock" class="w-4 h-4"></i> Atendimentos de Hoje
+                                </span>
+                                <span id="today-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-kohll-500 text-white">0</span>
+                            </div>
+                            <div id="dash-today-alerts" class="space-y-2.5 text-sm"></div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-ivory-100 via-white to-ivory-50 dark:from-studio-800/80 dark:via-studio-900 dark:to-studio-900 p-5 rounded-3xl border border-ivory-200 dark:border-studio-700 shadow-sm">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-kohll-600 dark:text-kohll-500">
+                                    <i data-lucide="bell" class="w-4 h-4"></i> Alerta Véspera (Amanhã)
+                                </span>
+                                <span id="tomorrow-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-kohll-600 text-white">0</span>
+                            </div>
+                            <div id="dash-tomorrow-alerts" class="space-y-2.5 text-sm"></div>
+                        </div>
+                    </div>
+
+                    <!-- KPIs Principais -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Faturamento Previsto</span>
+                                <div class="w-9 h-9 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold" id="dash-kpi-total">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1" id="dash-kpi-appts">0 agendamentos ativos</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Já Recebido (Caixa)</span>
+                                <div class="w-9 h-9 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="dash-kpi-paid">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1">Sinais + quitações</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Ticket Médio</span>
+                                <div class="w-9 h-9 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="gem" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold" id="dash-kpi-ticket">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1">Valor médio por cliente</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">A Receber (Eventos)</span>
+                                <div class="w-9 h-9 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="hourglass" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="dash-kpi-pending">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1">Restante no dia da make</p>
+                        </div>
+                    </div>
+
+                    <!-- Gráficos Analíticos -->
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        <div class="lg:col-span-2 bg-white dark:bg-studio-900 p-6 rounded-3xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="font-serif font-bold text-lg">Faturamento & Projeção Mensal</h3>
+                                    <p class="text-xs text-stone-400">Evolução de receitas do estúdio</p>
+                                </div>
+                            </div>
+                            <div class="relative h-64 w-full">
+                                <canvas id="revenueChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-6 rounded-3xl border border-ivory-200 dark:border-studio-800 shadow-sm flex flex-col justify-between">
+                            <div>
+                                <h3 class="font-serif font-bold text-lg">Serviços Mais Procurados</h3>
+                                <p class="text-xs text-stone-400 mb-3">Distribuição por tipo de produção</p>
+                            </div>
+                            <div class="relative h-48 w-full flex items-center justify-center">
+                                <canvas id="servicesChart"></canvas>
+                            </div>
+                            <div id="services-chart-legend" class="mt-4 space-y-1.5 text-xs"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= ABA 2: AGENDA & ALERTAS ================= -->
+                <section id="tab-agenda" class="tab-content hidden space-y-6 animate-fade-up">
+
+                    <!-- Resumo do Dia -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Atendimentos</span>
+                                <div class="w-8 h-8 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold" id="kpi-today-count">0</div>
+                            <p class="text-xs text-stone-400 mt-1" id="kpi-today-hours">0h previstas</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">Previsto no Período</span>
+                                <div class="w-8 h-8 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="kpi-today-revenue">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1">Total dos agendamentos listados</p>
+                        </div>
+
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-stone-400">A Receber (Restante)</span>
+                                <div class="w-8 h-8 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 flex items-center justify-center">
+                                    <i data-lucide="clock" class="w-4 h-4"></i>
+                                </div>
+                            </div>
+                            <div class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="kpi-pending-balance">R$ 0,00</div>
+                            <p class="text-xs text-stone-400 mt-1">Saldo após descontar sinais</p>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Filtro de Data & Ações Google -->
+                    <div class="bg-white dark:bg-studio-900 p-4 rounded-2xl border border-ivory-200 dark:border-studio-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="changeDate(-1)" class="p-2 rounded-xl bg-ivory-100 dark:bg-studio-800 hover:bg-ivory-200 dark:hover:bg-studio-700">
+                                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <input type="date" id="agenda-date-picker" class="bg-ivory-100 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                            <button onclick="changeDate(1)" class="p-2 rounded-xl bg-ivory-100 dark:bg-studio-800 hover:bg-ivory-200 dark:hover:bg-studio-700">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="setToday()" class="text-xs font-semibold text-kohll-600 dark:text-kohll-500 px-3 py-2 rounded-xl hover:bg-kohll-500/10">Hoje</button>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button onclick="exportAllToICS()" class="text-xs font-semibold px-3 py-2 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 hover:bg-kohll-500/25 flex items-center gap-1.5 cursor-pointer">
+                                <i data-lucide="calendar-check" class="w-3.5 h-3.5"></i> Exportar p/ Google Agenda (.ICS)
+                            </button>
+                            <button id="toggle-view-all" onclick="toggleShowAllUpcoming()" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-ivory-100 dark:bg-studio-800 text-stone-600 dark:text-stone-300 hover:bg-ivory-200 cursor-pointer">
+                                Ver Próximos Dias
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Horários -->
+                    <div id="appointments-list" class="space-y-3"></div>
+                </section>
+
+                <!-- ================= ABA 3: CLIENTES (LISTA + HISTÓRICO) ================= -->
+                <section id="tab-clients" class="tab-content hidden space-y-6 animate-fade-up">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800">
+                        <div class="relative flex-1 max-w-md">
+                            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="client-search" placeholder="Buscar cliente por nome ou telefone..." class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl pl-10 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                        </div>
+                        <button onclick="openModal('client-modal')" class="inline-flex items-center gap-2 bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md transition-all cursor-pointer">
+                            <i data-lucide="user-plus" class="w-4 h-4"></i>
+                            Nova Cliente
+                        </button>
+                    </div>
+
+                    <div id="clients-grid" class="bg-white dark:bg-studio-900 rounded-2xl border border-ivory-200 dark:border-studio-800 divide-y divide-ivory-200 dark:divide-studio-800 overflow-hidden shadow-sm">
+                        <!-- Lista de clientes renderizada via JS -->
+                    </div>
+                </section>
+
+                <!-- ================= ABA 4: PACOTES & SERVIÇOS ================= -->
+                <section id="tab-services" class="tab-content hidden space-y-6 animate-fade-up">
+                    <div class="flex items-center justify-between bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800">
+                        <div>
+                            <h2 class="text-base font-serif font-bold text-lg">Catálogo de Serviços & Noivas</h2>
+                            <p class="text-xs text-stone-400">Valores e durações usados no agendamento rápido (sinal padrão de 30%).</p>
+                        </div>
+                        <button onclick="openModal('service-modal')" class="inline-flex items-center gap-2 bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-md cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            Novo Pacote
+                        </button>
+                    </div>
+
+                    <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                </section>
+
+                <!-- ================= ABA 5: CAIXA & SINAIS ================= -->
+                <section id="tab-finance" class="tab-content hidden space-y-6 animate-fade-up">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800">
+                            <span class="text-xs font-semibold uppercase text-stone-400 block mb-1">Total em Sinais / Pagos</span>
+                            <span class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="fin-received">R$ 0,00</span>
+                        </div>
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800">
+                            <span class="text-xs font-semibold uppercase text-stone-400 block mb-1">A Receber no Dia</span>
+                            <span class="text-2xl font-extrabold text-kohll-600 dark:text-kohll-500" id="fin-pending">R$ 0,00</span>
+                        </div>
+                        <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800">
+                            <span class="text-xs font-semibold uppercase text-stone-400 block mb-1">Faturamento Total Agendado</span>
+                            <span class="text-2xl font-extrabold" id="fin-total">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-studio-900 rounded-2xl border border-ivory-200 dark:border-studio-800 overflow-hidden shadow-sm">
+                        <div class="px-5 py-3.5 border-b border-ivory-200 dark:border-studio-800 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-stone-500">Clique em qualquer cliente abaixo para editar valores, sinal ou status</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-ivory-100/70 dark:bg-studio-800/60 border-b border-ivory-200 dark:border-studio-800 text-xs font-semibold uppercase text-stone-500">
+                                        <th class="py-3.5 px-5">Data</th>
+                                        <th class="py-3.5 px-4">Cliente & Serviço</th>
+                                        <th class="py-3.5 px-4 text-right">Valor Total</th>
+                                        <th class="py-3.5 px-4 text-right">Sinal Pago</th>
+                                        <th class="py-3.5 px-4 text-right">Restante</th>
+                                        <th class="py-3.5 px-5 text-center">Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finance-table-body" class="divide-y divide-ivory-200 dark:divide-studio-800 text-sm"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODAL: NOVO / EDITAR AGENDAMENTO ================= -->
+    <div id="appointment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-studio-900 border border-ivory-200 dark:border-studio-800 rounded-3xl w-full max-w-lg p-6 shadow-2xl animate-fade-up max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-5">
+                <h3 id="apt-modal-title" class="text-lg font-serif font-bold">Agendar Produção</h3>
+                <button onclick="closeModal('appointment-modal')" class="p-1.5 rounded-xl text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="appointment-form" class="space-y-4">
+                <input type="hidden" id="apt-id">
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Cliente</label>
+                    <select id="apt-client" required class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500"></select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Pacote / Serviço</label>
+                        <select id="apt-service" required class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Local do Atendimento</label>
+                        <select id="apt-location" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                            <option value="Estúdio Vitória Camilli">Estúdio (Jardim Mercedes)</option>
+                            <option value="Atendimento Externo VIP">Atendimento Externo VIP</option>
+                            <option value="Hotel / Fazenda / Salão">Hotel / Fazenda / Salão</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Data</label>
+                        <input type="date" id="apt-date" required class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Horário Início</label>
+                        <input type="time" id="apt-time" required value="14:00" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Valor (R$)</label>
+                        <input type="number" id="apt-price" step="0.01" required class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Sinal 30% (R$)</label>
+                        <input type="number" id="apt-deposit" step="0.01" value="0" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3 py-2.5 text-sm font-bold text-kohll-600 focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Status</label>
+                        <select id="apt-status" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-2.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                            <option value="confirmed">Confirmado</option>
+                            <option value="pending">Aguardando Sinal</option>
+                            <option value="completed">Concluído</option>
+                            <option value="cancelled">Cancelado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Estilo da Make / Referências</label>
+                    <textarea id="apt-notes" rows="2" placeholder="Ex: Pele blindada glow, esfumado clássico, horário da cerimônia..." class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500"></textarea>
+                </div>
+
+                <label class="flex items-center gap-2.5 p-3 rounded-xl bg-ivory-100/70 dark:bg-studio-800/70 border border-ivory-200 dark:border-studio-700 cursor-pointer text-xs font-medium">
+                    <input type="checkbox" id="apt-sync-google" checked class="w-4 h-4 rounded text-kohll-600 focus:ring-kohll-500">
+                    <span>Abrir no <strong>Google Agenda</strong> ao salvar (para alarme no celular)</span>
+                </label>
+
+                <div class="pt-2 flex gap-3">
+                    <button type="button" onclick="closeModal('appointment-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-200 dark:border-studio-700 text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 text-white text-sm font-semibold shadow-lg">Salvar Horário</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NOVA CLIENTE ================= -->
+    <div id="client-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-studio-900 border border-ivory-200 dark:border-studio-800 rounded-3xl w-full max-w-md p-6 shadow-2xl animate-fade-up">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-serif font-bold">Ficha Técnica da Cliente</h3>
+                <button onclick="closeModal('client-modal')" class="p-1.5 rounded-xl text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="client-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Nome Completo</label>
+                    <input type="text" id="cli-name" required placeholder="Ex: Mariana Costa" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">WhatsApp</label>
+                        <input type="tel" id="cli-phone" required placeholder="(19) 99999-8888" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Instagram</label>
+                        <input type="text" id="cli-insta" placeholder="@usuario" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Tipo de Pele</label>
+                        <select id="cli-skin" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                            <option value="Mista">Mista</option>
+                            <option value="Oleosa">Oleosa</option>
+                            <option value="Seca">Seca</option>
+                            <option value="Normal">Normal</option>
+                            <option value="Madura">Madura</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Tom / Base Usada</label>
+                        <input type="text" id="cli-foundation" placeholder="Ex: Kohll / MAC NC25" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Alergias / Observações</label>
+                    <input type="text" id="cli-allergies" placeholder="Ex: Olhos sensíveis, alergia a látex..." class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                </div>
+                <div class="pt-3 flex gap-3">
+                    <button type="button" onclick="closeModal('client-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-200 dark:border-studio-700 text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 text-white text-sm font-semibold">Salvar Ficha</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NOVO SERVIÇO ================= -->
+    <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-studio-900 border border-ivory-200 dark:border-studio-800 rounded-3xl w-full max-w-md p-6 shadow-2xl animate-fade-up">
+            <div class="flex items-center justify-between mb-5">
+                <h3 class="text-lg font-serif font-bold">Novo Pacote / Serviço</h3>
+                <button onclick="closeModal('service-modal')" class="p-1.5 rounded-xl text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="service-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Nome do Pacote / Produção</label>
+                    <input type="text" id="srv-name" required placeholder="Ex: Noiva Premium, Madrinha..." class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Investimento (R$)</label>
+                        <input type="number" id="srv-price" step="0.01" min="1" required placeholder="250,00" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">Duração (min)</label>
+                        <input type="number" id="srv-duration" step="15" min="15" required value="90" class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1">O que está incluso</label>
+                    <textarea id="srv-desc" rows="2" placeholder="Ex: Teste de make, cílios, robe..." class="w-full bg-ivory-50 dark:bg-studio-800 border border-ivory-200 dark:border-studio-700 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-kohll-500"></textarea>
+                </div>
+                <div class="pt-3 flex gap-3">
+                    <button type="button" onclick="closeModal('service-modal')" class="flex-1 py-2.5 rounded-xl border border-ivory-200 dark:border-studio-700 text-sm font-semibold">Cancelar</button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-kohll-600 to-kohll-500 hover:opacity-95 text-white text-sm font-semibold">Adicionar Pacote</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: HISTÓRICO DA CLIENTE ================= -->
+    <div id="client-history-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="bg-white dark:bg-studio-900 border border-ivory-200 dark:border-studio-800 rounded-3xl w-full max-w-2xl p-6 shadow-2xl animate-fade-up max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3">
+                    <div id="hist-cli-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-kohll-600 to-kohll-500 text-white font-serif font-bold text-xl flex items-center justify-center"></div>
+                    <div>
+                        <h3 id="hist-cli-name" class="text-xl font-serif font-bold"></h3>
+                        <p id="hist-cli-contact" class="text-xs text-stone-500 dark:text-stone-400"></p>
+                    </div>
+                </div>
+                <button onclick="closeModal('client-history-modal')" class="p-1.5 rounded-xl text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Ficha Técnica Resumida -->
+            <div id="hist-cli-specs" class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-ivory-100/70 dark:bg-studio-800/70 border border-ivory-200 dark:border-studio-700 mb-5 text-xs"></div>
+
+            <div class="flex items-center justify-between mb-3">
+                <h4 class="font-bold text-sm uppercase tracking-wider text-stone-500">Histórico de Atendimentos</h4>
+                <button id="hist-new-apt-btn" class="text-xs font-semibold bg-kohll-600 hover:bg-kohll-500 text-white px-3 py-1.5 rounded-xl transition-colors cursor-pointer">
+                    + Novo Agendamento
+                </button>
+            </div>
+
+            <div id="hist-appointments-list" class="space-y-2.5"></div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-studio-900 dark:bg-ivory-50 text-white dark:text-studio-950 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-kohll-500/30">
+            <i data-lucide="sparkles" class="w-4 h-4 text-kohll-500"></i>
+            <span id="toast-message">Salvo com sucesso!</span>
+        </div>
+    </div>
+
+    <script>
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        const STORAGE_KEY = 'vitoria_camilli_makeup_v2';
+
+        const defaultState = {
+            clients: [
+                { id: 'c1', name: 'Camila Andrade', phone: '(19) 99812-3344', insta: '@camila.andrade', skin: 'Mista', foundation: 'Kohll Blindada / MAC NC25', allergies: 'Nenhuma' },
+                { id: 'c2', name: 'Juliana Ferraz (Noiva)', phone: '(19) 99745-8821', insta: '@juferraz', skin: 'Seca', foundation: 'Dior Backstage 2N', allergies: 'Olhos sensíveis a cílios muito pesados' },
+                { id: 'c3', name: 'Beatriz Monteiro', phone: '(19) 99123-4567', insta: '@biamonteiro', skin: 'Oleosa', foundation: 'Kohll / Estée Lauder 3W1', allergies: 'Nenhuma' },
+                { id: 'c4', name: 'Fernanda Lima', phone: '(19) 99654-7788', insta: '@ferlima', skin: 'Normal', foundation: 'NARS Punjab', allergies: 'Alergia a látex (usar cola sem látex)' }
+            ],
+            services: [
+                { id: 's1', name: 'Noiva Premium', price: 2490.00, duration: 240, desc: 'Teste de make e penteado, alta durabilidade, massagem, escalda-pés, café/drink e robes.' },
+                { id: 's2', name: 'Noiva Clássica', price: 1690.00, duration: 180, desc: 'Teste de maquiagem e penteado, café para a noiva, assessoria e robe (100% no estúdio).' },
+                { id: 's3', name: 'Make Social + Cílios', price: 220.00, duration: 75, desc: 'Preparação de pele blindada, maquiagem completa e cílios postiços.' },
+                { id: 's4', name: 'Madrinha / Formanda', price: 260.00, duration: 90, desc: 'Pele de alta durabilidade à prova de lágrimas e cílios de seda.' },
+                { id: 's5', name: 'Atendimento Externo VIP', price: 450.00, duration: 120, desc: 'Atendimento no local do evento com maleta completa (sob consulta de deslocamento).' }
+            ],
+            appointments: [
+                { id: 'a1', clientId: 'c1', serviceId: 's3', date: '2026-12-09', time: '14:00', location: 'Estúdio Vitória Camilli', price: 220.00, deposit: 66.00, status: 'confirmed', notes: 'Festa de formatura, quer brilho champagne nos olhos.' },
+                { id: 'a2', clientId: 'c3', serviceId: 's4', date: '2026-12-09', time: '16:00', location: 'Estúdio Vitória Camilli', price: 260.00, deposit: 260.00, status: 'confirmed', notes: 'Madrinha de casamento, vestido verde esmeralda.' },
+                { id: 'a3', clientId: 'c4', serviceId: 's3', date: '2026-12-10', time: '10:30', location: 'Estúdio Vitória Camilli', price: 220.00, deposit: 66.00, status: 'pending', notes: 'Usar cola de cílios sem látex!' },
+                { id: 'a4', clientId: 'c2', serviceId: 's1', date: '2026-12-12', time: '11:00', location: 'Estúdio Vitória Camilli', price: 2490.00, deposit: 747.00, status: 'confirmed', notes: 'Dia da Noiva Premium — cerimônia às 16h30.' }
+            ]
+        };
+
+        let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultState;
+        let selectedDate = '2026-12-09';
+        let showAllUpcoming = false;
+        let revenueChartInstance = null;
+        let servicesChartInstance = null;
+
+        function saveState() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        }
+
+        const formatBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v || 0);
+        const formatDateBR = (d) => {
+            if (!d) return '';
+            const [y, m, day] = d.split('-');
+            return `${day}/${m}/${y}`;
+        };
+
+        const getClient = (id) => state.clients.find(c => c.id === id) || { name: 'Cliente', phone: '', skin: '-', foundation: '-', allergies: '' };
+        const getService = (id) => state.services.find(s => s.id === id) || { name: 'Serviço', price: 0, duration: 60, desc: '' };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const picker = document.getElementById('agenda-date-picker');
+            if (picker) picker.value = selectedDate;
+            if (typeof setupListeners === 'function') {
+                setupListeners();
+            }
+            renderAll();
+        });
+
+        function renderAll() {
+            renderDashboard();
+            renderAgenda();
+            renderClients();
+            renderServices();
+            renderFinance();
+            refreshIcons();
+        }
+
+        // --- RENDERIZAÇÃO: DASHBOARD ---
+        function renderDashboard() {
+            const todayStr = '2026-12-09';
+            const tomorrowStr = '2026-12-10';
+
+            const todayList = state.appointments.filter(a => a.date === todayStr && a.status !== 'cancelled').sort((a, b) => a.time.localeCompare(b.time));
+            const tomorrowList = state.appointments.filter(a => a.date === tomorrowStr && a.status !== 'cancelled').sort((a, b) => a.time.localeCompare(b.time));
+
+            document.getElementById('today-count-badge').textContent = todayList.length;
+            document.getElementById('tomorrow-count-badge').textContent = tomorrowList.length;
+
+            document.getElementById('dash-today-alerts').innerHTML = todayList.length
+                ? todayList.map(a => {
+                    const cli = getClient(a.clientId);
+                    const srv = getService(a.serviceId);
+                    return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/85 dark:bg-studio-800/80 border border-ivory-200 dark:border-studio-700">
+                            <div>
+                                <span class="font-bold text-kohll-600 dark:text-kohll-500">${a.time}</span> — <strong>${cli.name}</strong>
+                                <span class="text-xs text-stone-400 block">${srv.name}</span>
+                            </div>
+                            <button onclick="sendWhatsAppReminder('${a.id}')" class="text-xs font-semibold text-kohll-600 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Avisar
+                            </button>
+                        </div>
+                    `;
+                }).join('')
+                : `<p class="text-xs text-stone-400 py-2">Nenhum atendimento agendado para hoje.</p>`;
+
+            document.getElementById('dash-tomorrow-alerts').innerHTML = tomorrowList.length
+                ? tomorrowList.map(a => {
+                    const cli = getClient(a.clientId);
+                    const srv = getService(a.serviceId);
+                    return `
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/85 dark:bg-studio-800/80 border border-ivory-200 dark:border-studio-700">
+                            <div>
+                                <span class="font-bold text-kohll-600 dark:text-kohll-500">${a.time}</span> — <strong>${cli.name}</strong>
+                                <span class="text-xs text-stone-400 block">${srv.name}</span>
+                            </div>
+                            <button onclick="sendWhatsAppReminder('${a.id}')" class="text-xs font-semibold text-kohll-600 hover:underline flex items-center gap-1 cursor-pointer">
+                                <i data-lucide="send" class="w-3.5 h-3.5"></i> Confirmar Véspera
+                            </button>
+                        </div>
+                    `;
+                }).join('')
+                : `<p class="text-xs text-stone-400 py-2">Nenhum atendimento marcado para amanhã.</p>`;
+
+            const activeAppts = state.appointments.filter(a => a.status !== 'cancelled');
+            const totalRevenue = activeAppts.reduce((s, a) => s + a.price, 0);
+            const totalPaid = activeAppts.reduce((s, a) => s + (a.status === 'completed' ? a.price : a.deposit), 0);
+            const totalPending = Math.max(0, totalRevenue - totalPaid);
+            const avgTicket = activeAppts.length ? totalRevenue / activeAppts.length : 0;
+
+            document.getElementById('dash-kpi-total').textContent = formatBRL(totalRevenue);
+            document.getElementById('dash-kpi-appts').textContent = `${activeAppts.length} agendamentos ativos`;
+            document.getElementById('dash-kpi-paid').textContent = formatBRL(totalPaid);
+            document.getElementById('dash-kpi-ticket').textContent = formatBRL(avgTicket);
+            document.getElementById('dash-kpi-pending').textContent = formatBRL(totalPending);
+
+            renderStudioCharts(activeAppts);
+        }
+
+        function renderStudioCharts(activeAppts) {
+            if (typeof Chart === 'undefined') return;
+            const isDark = document.documentElement.classList.contains('dark');
+            const textColor = isDark ? '#B5D3D1' : '#57534E';
+            const gridColor = isDark ? 'rgba(64, 181, 173, 0.1)' : 'rgba(64, 181, 173, 0.15)';
+
+            const revCanvas = document.getElementById('revenueChart');
+            if (revCanvas) {
+                if (revenueChartInstance) revenueChartInstance.destroy();
+                const decTotal = activeAppts.reduce((s, a) => s + a.price, 0);
+                revenueChartInstance = new Chart(revCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+                        datasets: [{
+                            label: 'Faturamento (R$)',
+                            data: [3800, 4250, 5100, 4900, 6200, decTotal],
+                            backgroundColor: '#40B5AD',
+                            borderRadius: 8,
+                            barPercentage: 0.55
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { display: false }, ticks: { color: textColor } },
+                            y: { grid: { color: gridColor }, ticks: { color: textColor, callback: v => 'R$ ' + v } }
+                        }
+                    }
+                });
+            }
+
+            const srvCanvas = document.getElementById('servicesChart');
+            if (srvCanvas) {
+                if (servicesChartInstance) servicesChartInstance.destroy();
+                const counts = {};
+                activeAppts.forEach(a => {
+                    const name = getService(a.serviceId).name;
+                    counts[name] = (counts[name] || 0) + 1;
+                });
+                const labels = Object.keys(counts);
+                const values = Object.values(counts);
+                const colors = ['#2E8F88', '#40B5AD', '#68C9C3', '#96DDD8', '#1F6661'];
+
+                servicesChartInstance = new Chart(srvCanvas.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels,
+                        datasets: [{ data: values, backgroundColor: colors, borderWidth: 0 }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: { legend: { display: false } }
+                    }
+                });
+
+                const legendEl = document.getElementById('services-chart-legend');
+                if (legendEl) {
+                    legendEl.innerHTML = labels.map((lbl, i) => `
+                        <div class="flex items-center justify-between">
+                            <span class="flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${colors[i % colors.length]}"></span>${lbl}</span>
+                            <span class="font-bold">${values[i]}x</span>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        // --- RENDERIZAÇÃO: AGENDA ---
+        function renderAgenda() {
+            const list = state.appointments
+                .filter(a => showAllUpcoming ? a.date >= selectedDate : a.date === selectedDate)
+                .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            const totalMin = list.reduce((acc, a) => acc + getService(a.serviceId).duration, 0);
+            const totalRev = list.reduce((acc, a) => acc + (a.status !== 'cancelled' ? a.price : 0), 0);
+            const totalPending = list.reduce((acc, a) => {
+                if (a.status === 'cancelled' || a.status === 'completed') return acc;
+                return acc + Math.max(0, a.price - a.deposit);
+            }, 0);
+
+            document.getElementById('kpi-today-count').textContent = list.length;
+            document.getElementById('kpi-today-hours').textContent = `${(totalMin / 60).toFixed(1)}h previstas`;
+            document.getElementById('kpi-today-revenue').textContent = formatBRL(totalRev);
+            document.getElementById('kpi-pending-balance').textContent = formatBRL(totalPending);
+
+            const container = document.getElementById('appointments-list');
+            if (!list.length) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-studio-900 rounded-3xl border border-ivory-200 dark:border-studio-800 p-12 text-center">
+                        <div class="w-12 h-12 rounded-2xl bg-kohll-500/15 text-kohll-600 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="calendar-off" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg">Nenhum atendimento neste período</h3>
+                        <p class="text-xs text-stone-400 mt-1 mb-4">Clique em "Novo Horário" para agendar uma cliente.</p>
+                        <button onclick="openAppointmentModal()" class="bg-gradient-to-r from-kohll-600 to-kohll-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl cursor-pointer">+ Agendar Agora</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const statusMap = {
+                confirmed: { label: 'Confirmado', cls: 'bg-kohll-500/15 text-kohll-600 dark:text-kohll-500' },
+                pending: { label: 'Aguardando Sinal', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },
+                completed: { label: 'Concluído', cls: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' },
+                cancelled: { label: 'Cancelado', cls: 'bg-stone-500/15 text-stone-500' }
+            };
+
+            container.innerHTML = list.map(apt => {
+                const cli = getClient(apt.clientId);
+                const srv = getService(apt.serviceId);
+                const st = statusMap[apt.status] || statusMap.confirmed;
+                const remaining = apt.status === 'completed' ? 0 : Math.max(0, apt.price - apt.deposit);
+                const hasAllergy = cli.allergies && cli.allergies.toLowerCase() !== 'nenhuma';
+
+                return `
+                    <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm hover:border-kohll-500/60 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex items-start gap-4">
+                            <div class="px-3.5 py-2.5 rounded-2xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 text-center shrink-0 min-w-[76px]">
+                                <span class="text-base font-extrabold block leading-none">${apt.time}</span>
+                                <span class="text-[11px] font-medium opacity-85 mt-1 block">${srv.duration} min</span>
+                            </div>
+
+                            <div class="space-y-1">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 class="font-bold text-base">${cli.name}</h3>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${st.cls}">${st.label}</span>
+                                    ${showAllUpcoming ? `<span class="text-xs font-medium text-stone-400">• ${formatDateBR(apt.date)}</span>` : ''}
+                                </div>
+
+                                <div class="text-xs text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-3 gap-y-1">
+                                    <span class="font-semibold text-stone-700 dark:text-ivory-100">${srv.name}</span>
+                                    <span>• ${apt.location}</span>
+                                    <span>• Pele: ${cli.skin}</span>
+                                </div>
+
+                                ${apt.notes ? `<p class="text-xs text-stone-500 dark:text-stone-400 italic pt-0.5">"${apt.notes}"</p>` : ''}
+
+                                ${hasAllergy ? `
+                                    <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-kohll-600 dark:text-kohll-500 bg-kohll-500/10 px-2.5 py-1 rounded-lg mt-1">
+                                        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Alerta: ${cli.allergies}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap sm:flex-nowrap items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-ivory-200 dark:border-studio-800">
+                            <div class="text-left lg:text-right mr-2">
+                                <span class="text-xs text-stone-400 block">Total: <strong>${formatBRL(apt.price)}</strong></span>
+                                <span class="text-xs font-bold ${remaining > 0 ? 'text-kohll-600 dark:text-kohll-500' : 'text-emerald-600'}">
+                                    ${remaining > 0 ? `Falta ${formatBRL(remaining)}` : 'Quitado ✓'}
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openGoogleCalendarEvent('${apt.id}')" title="Salvar no Google Agenda" class="p-2.5 rounded-xl bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 hover:bg-kohll-500/25 transition-colors cursor-pointer">
+                                    <i data-lucide="calendar-plus" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="sendWhatsAppReminder('${apt.id}')" title="Confirmar no WhatsApp" class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600 hover:bg-emerald-500/20 transition-colors cursor-pointer">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                </button>
+                                ${apt.status !== 'completed' ? `
+                                    <button onclick="completeAppointment('${apt.id}')" title="Concluir e Quitar" class="p-2.5 rounded-xl bg-kohll-500/15 text-kohll-600 hover:bg-kohll-500/25 transition-colors cursor-pointer">
+                                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                                    </button>
+                                ` : ''}
+                                <button onclick="editAppointment('${apt.id}')" title="Editar" class="p-2.5 rounded-xl bg-ivory-100 dark:bg-studio-800 text-stone-500 hover:text-kohll-600 transition-colors cursor-pointer">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteAppointment('${apt.id}')" title="Excluir" class="p-2.5 rounded-xl bg-ivory-100 dark:bg-studio-800 text-stone-500 hover:text-rose-500 transition-colors cursor-pointer">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- RENDERIZAÇÃO: CLIENTES (LISTA + HISTÓRICO AO CLICAR) ---
+        function renderClients() {
+            const q = (document.getElementById('client-search')?.value || '').toLowerCase();
+            const filtered = state.clients.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
+            const container = document.getElementById('clients-grid');
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="p-8 text-center text-xs text-stone-400">Nenhuma cliente encontrada.</div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(c => {
+                const count = state.appointments.filter(a => a.clientId === c.id).length;
+                return `
+                    <div onclick="openClientHistory('${c.id}')" class="p-4 sm:px-6 hover:bg-ivory-50 dark:hover:bg-studio-800/60 transition-colors cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-kohll-600 to-kohll-500 text-white font-serif font-bold flex items-center justify-center shrink-0">
+                                ${c.name.charAt(0).toUpperCase()}
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <h3 class="font-bold text-sm sm:text-base truncate">${c.name}</h3>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 shrink-0">${count} atendimento(s)</span>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500 dark:text-stone-400 mt-0.5">
+                                    <span>${c.phone}</span>
+                                    ${c.insta ? `<span>• ${c.insta}</span>` : ''}
+                                    <span>• Pele: <strong>${c.skin}</strong></span>
+                                    ${c.foundation ? `<span>• Base: <strong>${c.foundation}</strong></span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 self-end sm:self-center shrink-0" onclick="event.stopPropagation()">
+                            <a href="https://wa.me/55${c.phone.replace(/\D/g, '')}" target="_blank" title="Abrir WhatsApp" class="p-2 rounded-xl bg-kohll-500/10 text-kohll-600 dark:text-kohll-500 hover:bg-kohll-500/20 transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            </a>
+                            <button onclick="openAppointmentModal('${c.id}')" class="text-xs font-semibold bg-kohll-600 hover:bg-kohll-500 text-white px-3 py-2 rounded-xl transition-colors cursor-pointer">
+                                + Agendar
+                            </button>
+                            <button onclick="openClientHistory('${c.id}')" title="Ver Histórico" class="p-2 rounded-xl bg-ivory-100 dark:bg-studio-800 text-stone-500 hover:text-kohll-600 transition-colors cursor-pointer">
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openClientHistory(clientId) {
+            const cli = getClient(clientId);
+            const history = state.appointments
+                .filter(a => a.clientId === clientId)
+                .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+            document.getElementById('hist-cli-avatar').textContent = cli.name.charAt(0).toUpperCase();
+            document.getElementById('hist-cli-name').textContent = cli.name;
+            document.getElementById('hist-cli-contact').textContent = `${cli.phone}${cli.insta ? ' • ' + cli.insta : ''}`;
+
+            document.getElementById('hist-cli-specs').innerHTML = `
+                <div>
+                    <span class="text-stone-400 block">Tipo de Pele</span>
+                    <strong class="text-stone-800 dark:text-ivory-100">${cli.skin || '-'}</strong>
+                </div>
+                <div>
+                    <span class="text-stone-400 block">Base / Tom</span>
+                    <strong class="text-stone-800 dark:text-ivory-100">${cli.foundation || '-'}</strong>
+                </div>
+                <div>
+                    <span class="text-stone-400 block">Alergias / Obs</span>
+                    <strong class="text-kohll-600 dark:text-kohll-500">${cli.allergies || 'Nenhuma'}</strong>
+                </div>
+            `;
+
+            const newBtn = document.getElementById('hist-new-apt-btn');
+            newBtn.onclick = () => {
+                closeModal('client-history-modal');
+                openAppointmentModal(clientId);
+            };
+
+            const listEl = document.getElementById('hist-appointments-list');
+            if (!history.length) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-stone-400 bg-ivory-50 dark:bg-studio-800/40 rounded-2xl">Nenhum atendimento registrado para esta cliente ainda.</div>`;
+            } else {
+                const statusLabel = {
+                    confirmed: 'Confirmado',
+                    pending: 'Aguardando Sinal',
+                    completed: 'Concluído',
+                    cancelled: 'Cancelado'
+                };
+                listEl.innerHTML = history.map(a => {
+                    const srv = getService(a.serviceId);
+                    return `
+                        <div onclick="closeModal('client-history-modal'); editAppointment('${a.id}')" class="p-3.5 rounded-2xl bg-ivory-50 dark:bg-studio-800/60 border border-ivory-200 dark:border-studio-700 hover:border-kohll-500 cursor-pointer transition-all flex items-center justify-between gap-3">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-extrabold text-kohll-600 dark:text-kohll-500">${formatDateBR(a.date)} às ${a.time}</span>
+                                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-kohll-500/15 text-kohll-600 dark:text-kohll-500">${statusLabel[a.status] || a.status}</span>
+                                </div>
+                                <div class="font-bold text-sm mt-0.5">${srv.name}</div>
+                                ${a.notes ? `<p class="text-xs text-stone-500 dark:text-stone-400 italic mt-0.5">"${a.notes}"</p>` : ''}
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="font-extrabold text-sm">${formatBRL(a.price)}</div>
+                                <span class="text-[11px] text-kohll-600 dark:text-kohll-500 font-semibold">Clique p/ editar</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            openModal('client-history-modal');
+            refreshIcons();
+        }
+
+        // --- RENDERIZAÇÃO: SERVIÇOS ---
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = state.services.map(s => `
+                <div class="bg-white dark:bg-studio-900 p-5 rounded-2xl border border-ivory-200 dark:border-studio-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-kohll-500/15 text-kohll-600 dark:text-kohll-500">${s.duration} min</span>
+                            <button onclick="deleteService('${s.id}')" class="text-stone-400 hover:text-rose-500 p-1 cursor-pointer">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg">${s.name}</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">${s.desc || 'Atendimento completo com produtos de alta durabilidade.'}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-ivory-200 dark:border-studio-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-xl font-extrabold text-kohll-600 dark:text-kohll-500 block">${formatBRL(s.price)}</span>
+                            <span class="text-[11px] text-stone-400">Sinal 30%: ${formatBRL(s.price * 0.3)}</span>
+                        </div>
+                        <button onclick="openAppointmentModal('', '${s.id}')" class="text-xs font-semibold bg-ivory-100 dark:bg-studio-800 hover:bg-kohll-500/20 text-stone-700 dark:text-ivory-100 px-3 py-2 rounded-xl transition-colors cursor-pointer">
+                            Agendar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- RENDERIZAÇÃO: CAIXA & SINAIS (CLICÁVEL PARA EDIÇÃO) ---
+        function renderFinance() {
+            const active = state.appointments.filter(a => a.status !== 'cancelled').sort((a, b) => b.date.localeCompare(a.date));
+            let received = 0;
+            let pending = 0;
+
+            const tbody = document.getElementById('finance-table-body');
+            tbody.innerHTML = active.map(a => {
+                const cli = getClient(a.clientId);
+                const srv = getService(a.serviceId);
+                const paid = a.status === 'completed' ? a.price : a.deposit;
+                const rem = Math.max(0, a.price - paid);
+                received += paid;
+                pending += rem;
+
+                return `
+                    <tr onclick="editAppointment('${a.id}')" class="hover:bg-ivory-50 dark:hover:bg-studio-800/60 transition-colors cursor-pointer">
+                        <td class="py-3.5 px-5 text-xs text-stone-500">${formatDateBR(a.date)}</td>
+                        <td class="py-3.5 px-4">
+                            <div class="font-bold text-kohll-600 dark:text-kohll-500 hover:underline">${cli.name}</div>
+                            <div class="text-xs text-stone-400">${srv.name}</div>
+                        </td>
+                        <td class="py-3.5 px-4 text-right font-semibold">${formatBRL(a.price)}</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-kohll-600 dark:text-kohll-500">${formatBRL(paid)}</td>
+                        <td class="py-3.5 px-4 text-right font-bold ${rem > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600'}">${formatBRL(rem)}</td>
+                        <td class="py-3.5 px-5 text-center" onclick="event.stopPropagation()">
+                            <div class="inline-flex items-center gap-1.5">
+                                <button onclick="editAppointment('${a.id}')" class="text-xs font-semibold bg-ivory-100 dark:bg-studio-800 text-stone-700 dark:text-ivory-100 hover:bg-kohll-500/20 px-2.5 py-1.5 rounded-lg cursor-pointer">
+                                    Editar
+                                </button>
+                                ${rem > 0 ? `<button onclick="completeAppointment('${a.id}')" class="text-xs font-semibold bg-kohll-600 text-white hover:bg-kohll-500 px-2.5 py-1.5 rounded-lg cursor-pointer">Quitar</button>` : '<span class="text-xs text-emerald-600 font-semibold px-2">Pago ✓</span>'}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('fin-received').textContent = formatBRL(received);
+            document.getElementById('fin-pending').textContent = formatBRL(pending);
+            document.getElementById('fin-total').textContent = formatBRL(received + pending);
+        }
+
+        // --- INTEGRAÇÃO GOOGLE AGENDA & ALERTAS ---
+        function openGoogleCalendarEvent(aptId) {
+            const apt = state.appointments.find(a => a.id === aptId);
+            if (!apt) return;
+            const cli = getClient(apt.clientId);
+            const srv = getService(apt.serviceId);
+
+            const [y, m, d] = apt.date.split('-');
+            const [hh, mm] = apt.time.split(':');
+            const start = new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm));
+            const end = new Date(start.getTime() + (srv.duration || 60) * 60000);
+
+            const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            const title = encodeURIComponent(`Make: ${cli.name} (${srv.name})`);
+            const details = encodeURIComponent(
+                `Cliente: ${cli.name} (${cli.phone})\n` +
+                `Serviço: ${srv.name}\n` +
+                `Pele: ${cli.skin} | Base: ${cli.foundation || '-'}\n` +
+                `Alergias: ${cli.allergies || 'Nenhuma'}\n` +
+                `Valor: ${formatBRL(apt.price)} | Sinal: ${formatBRL(apt.deposit)}\n` +
+                `Obs: ${apt.notes || '-'}`
+            );
+            const location = encodeURIComponent(apt.location === 'Estúdio Vitória Camilli'
+                ? 'Rua Pres. Humberto de A. Castelo Branco, 244, Jardim Mercedes, Limeira - SP'
+                : apt.location);
+
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${fmt(start)}/${fmt(end)}&details=${details}&location=${location}`;
+            window.open(url, '_blank');
+        }
+
+        function exportAllToICS() {
+            const active = state.appointments.filter(a => a.status !== 'cancelled');
+            if (!active.length) {
+                showToast('Nenhum agendamento para exportar.');
+                return;
+            }
+
+            let ics = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Vitoria Camilli Makeup//Agenda//PT-BR',
+                'CALSCALE:GREGORIAN'
+            ];
+
+            active.forEach(apt => {
+                const cli = getClient(apt.clientId);
+                const srv = getService(apt.serviceId);
+                const [y, m, d] = apt.date.split('-');
+                const [hh, mm] = apt.time.split(':');
+                const start = new Date(Number(y), Number(m) - 1, Number(d), Number(hh), Number(mm));
+                const end = new Date(start.getTime() + (srv.duration || 60) * 60000);
+                const fmt = (dt) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+
+                ics.push(
+                    'BEGIN:VEVENT',
+                    `UID:${apt.id}@vitoriacamillimakeup`,
+                    `DTSTAMP:${fmt(new Date())}`,
+                    `DTSTART:${fmt(start)}`,
+                    `DTEND:${fmt(end)}`,
+                    `SUMMARY:Make: ${cli.name} - ${srv.name}`,
+                    `DESCRIPTION:Tel: ${cli.phone} | Pele: ${cli.skin} | Obs: ${apt.notes || ''}`,
+                    `LOCATION:${apt.location}`,
+                    'BEGIN:VALARM',
+                    'TRIGGER:-P1D',
+                    'ACTION:DISPLAY',
+                    `DESCRIPTION:Lembrete Amanhã: Make ${cli.name} às ${apt.time}`,
+                    'END:VALARM',
+                    'BEGIN:VALARM',
+                    'TRIGGER:-PT2H',
+                    'ACTION:DISPLAY',
+                    `DESCRIPTION:Atendimento em 2h: ${cli.name} (${srv.name})`,
+                    'END:VALARM',
+                    'END:VEVENT'
+                );
+            });
+
+            ics.push('END:VCALENDAR');
+            const blob = new Blob([ics.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'agenda_vitoria_camilli.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Arquivo .ICS gerado! Abra no celular para importar com 2 alarmes.');
+        }
+
+        function requestNotificationPermission() {
+            if (!('Notification' in window)) {
+                showToast('Use o botão "Sincronizar Google Agenda" para alertas no celular.');
+                return;
+            }
+            Notification.requestPermission().then(perm => {
+                if (perm === 'granted') {
+                    new Notification('Vitória Camilli Makeup', {
+                        body: 'Alertas ativados! Você será lembrada na véspera e no dia dos atendimentos.'
+                    });
+                    showToast('Notificações ativadas!');
+                } else {
+                    showToast('Permissão negada no navegador. Use a sincronização com Google Agenda.');
+                }
+            });
+        }
+
+        // --- AÇÕES & MODAIS ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            const titles = {
+                dashboard: 'Dashboard & Insights',
+                agenda: 'Agenda & Alertas',
+                clients: 'Clientes (Lista & Histórico)',
+                services: 'Pacotes & Serviços',
+                finance: 'Caixa & Sinais'
+            };
+            document.getElementById('page-title').textContent = titles[tabId];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold bg-kohll-500/15 text-kohll-600 dark:text-kohll-500 transition-all';
+                } else {
+                    btn.className = 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 dark:text-stone-400 hover:bg-ivory-100 dark:hover:bg-studio-800 transition-all';
+                }
+            });
+
+            document.getElementById('sidebar').classList.add('-translate-x-full');
+            document.getElementById('sidebar-overlay').classList.add('hidden');
+            renderAll();
+        }
+
+        function changeDate(delta) {
+            const [y, m, d] = selectedDate.split('-').map(Number);
+            const dt = new Date(y, m - 1, d + delta);
+            selectedDate = dt.toISOString().split('T')[0];
+            document.getElementById('agenda-date-picker').value = selectedDate;
+            showAllUpcoming = false;
+            renderAgenda();
+            refreshIcons();
+        }
+
+        function setToday() {
+            selectedDate = '2026-12-09';
+            document.getElementById('agenda-date-picker').value = selectedDate;
+            showAllUpcoming = false;
+            renderAgenda();
+            refreshIcons();
+        }
+
+        function toggleShowAllUpcoming() {
+            showAllUpcoming = !showAllUpcoming;
+            const btn = document.getElementById('toggle-view-all');
+            btn.textContent = showAllUpcoming ? 'Filtrar Só o Dia' : 'Ver Próximos Dias';
+            renderAgenda();
+            refreshIcons();
+        }
+
+        function openAppointmentModal(preClientId = '', preServiceId = '') {
+            document.getElementById('appointment-form').reset();
+            document.getElementById('apt-id').value = '';
+            document.getElementById('apt-modal-title').textContent = 'Agendar Produção';
+            document.getElementById('apt-date').value = selectedDate;
+
+            const cliSelect = document.getElementById('apt-client');
+            cliSelect.innerHTML = state.clients.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            if (preClientId) cliSelect.value = preClientId;
+
+            const srvSelect = document.getElementById('apt-service');
+            srvSelect.innerHTML = state.services.map(s => `<option value="${s.id}">${s.name} — ${formatBRL(s.price)}</option>`).join('');
+            if (preServiceId) srvSelect.value = preServiceId;
+
+            updatePriceFromService();
+            openModal('appointment-modal');
+        }
+
+        function editAppointment(id) {
+            const apt = state.appointments.find(a => a.id === id);
+            if (!apt) return;
+
+            openAppointmentModal(apt.clientId, apt.serviceId);
+            document.getElementById('apt-modal-title').textContent = 'Editar Atendimento & Pagamento';
+            document.getElementById('apt-id').value = apt.id;
+            document.getElementById('apt-date').value = apt.date;
+            document.getElementById('apt-time').value = apt.time;
+            document.getElementById('apt-location').value = apt.location;
+            document.getElementById('apt-price').value = apt.price;
+            document.getElementById('apt-deposit').value = apt.deposit;
+            document.getElementById('apt-status').value = apt.status;
+            document.getElementById('apt-notes').value = apt.notes || '';
+            document.getElementById('apt-sync-google').checked = false;
+        }
+
+        function updatePriceFromService() {
+            const srvId = document.getElementById('apt-service').value;
+            const srv = getService(srvId);
+            document.getElementById('apt-price').value = srv.price;
+            document.getElementById('apt-deposit').value = (srv.price * 0.3).toFixed(2);
+        }
+
+        function completeAppointment(id) {
+            const apt = state.appointments.find(a => a.id === id);
+            if (!apt) return;
+            apt.status = 'completed';
+            apt.deposit = apt.price;
+            saveState();
+            renderAll();
+            showToast('Atendimento concluído e valor quitado!');
+        }
+
+        function deleteAppointment(id) {
+            state.appointments = state.appointments.filter(a => a.id !== id);
+            saveState();
+            renderAll();
+            showToast('Agendamento removido.');
+        }
+
+        function deleteService(id) {
+            if (state.services.length <= 1) return;
+            state.services = state.services.filter(s => s.id !== id);
+            saveState();
+            renderAll();
+            showToast('Serviço removido.');
+        }
+
+        function sendWhatsAppReminder(aptId) {
+            const apt = state.appointments.find(a => a.id === aptId);
+            if (!apt) return;
+            const cli = getClient(apt.clientId);
+            const srv = getService(apt.serviceId);
+            const rem = Math.max(0, apt.price - apt.deposit);
+
+            const msg = [
+                `Olá ${cli.name.split(' ')[0]}! ✨ Passando para confirmar sua produção de *${srv.name}* com Vitória Camilli Makeup.`,
+                '',
+                `📅 *Data:* ${formatDateBR(apt.date)}`,
+                `⏰ *Horário:* ${apt.time}`,
+                `📍 *Local:* ${apt.location === 'Estúdio Vitória Camilli' ? 'Rua Pres. Humberto de A. Castelo Branco, 244, Jardim Mercedes, Limeira - SP' : apt.location}`,
+                `💳 *Saldo restante:* ${rem > 0 ? formatBRL(rem) + ' (quitar antes do início)' : 'Já quitado'}`,
+                '',
+                'Lembrete: Tolerância máxima de 15 min e vir com a pele limpa e hidratada. Te espero! 💖'
+            ].join('\n');
+
+            const phone = cli.phone.replace(/\D/g, '');
+            window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            t.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+
+        function setupListeners() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            const openSidebarBtn = document.getElementById('open-sidebar');
+            if (openSidebarBtn) {
+                openSidebarBtn.addEventListener('click', () => {
+                    document.getElementById('sidebar').classList.remove('-translate-x-full');
+                    document.getElementById('sidebar-overlay').classList.remove('hidden');
+                });
+            }
+
+            const closeMenu = () => {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebar-overlay').classList.add('hidden');
+            };
+            const closeSidebarBtn = document.getElementById('close-sidebar');
+            const sidebarOverlay = document.getElementById('sidebar-overlay');
+            if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeMenu);
+            if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeMenu);
+
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    document.documentElement.classList.toggle('dark');
+                    const isDark = document.documentElement.classList.contains('dark');
+                    document.getElementById('theme-label').textContent = isDark ? 'Modo Claro' : 'Modo Noturno';
+                    renderDashboard();
+                });
+            }
+
+            const datePicker = document.getElementById('agenda-date-picker');
+            if (datePicker) {
+                datePicker.addEventListener('change', (e) => {
+                    selectedDate = e.target.value;
+                    showAllUpcoming = false;
+                    renderAgenda();
+                    refreshIcons();
+                });
+            }
+
+            const clientSearch = document.getElementById('client-search');
+            if (clientSearch) {
+                clientSearch.addEventListener('input', () => {
+                    renderClients();
+                    refreshIcons();
+                });
+            }
+
+            const aptService = document.getElementById('apt-service');
+            if (aptService) {
+                aptService.addEventListener('change', updatePriceFromService);
+            }
+
+            const aptForm = document.getElementById('appointment-form');
+            if (aptForm) {
+                aptForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const id = document.getElementById('apt-id').value;
+                    const payload = {
+                        id: id || 'apt_' + Date.now(),
+                        clientId: document.getElementById('apt-client').value,
+                        serviceId: document.getElementById('apt-service').value,
+                        location: document.getElementById('apt-location').value,
+                        date: document.getElementById('apt-date').value,
+                        time: document.getElementById('apt-time').value,
+                        price: parseFloat(document.getElementById('apt-price').value) || 0,
+                        deposit: parseFloat(document.getElementById('apt-deposit').value) || 0,
+                        status: document.getElementById('apt-status').value,
+                        notes: document.getElementById('apt-notes').value.trim()
+                    };
+
+                    if (id) {
+                        const idx = state.appointments.findIndex(a => a.id === id);
+                        if (idx !== -1) state.appointments[idx] = payload;
+                    } else {
+                        state.appointments.push(payload);
+                    }
+
+                    const shouldSyncGoogle = document.getElementById('apt-sync-google').checked;
+                    saveState();
+                    selectedDate = payload.date;
+                    if (datePicker) datePicker.value = selectedDate;
+                    closeModal('appointment-modal');
+                    renderAll();
+                    showToast('Horário salvo com sucesso!');
+
+                    if (shouldSyncGoogle) {
+                        openGoogleCalendarEvent(payload.id);
+                    }
+                });
+            }
+
+            const cliForm = document.getElementById('client-form');
+            if (cliForm) {
+                cliForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    state.clients.unshift({
+                        id: 'cli_' + Date.now(),
+                        name: document.getElementById('cli-name').value.trim(),
+                        phone: document.getElementById('cli-phone').value.trim(),
+                        insta: document.getElementById('cli-insta').value.trim(),
+                        skin: document.getElementById('cli-skin').value,
+                        foundation: document.getElementById('cli-foundation').value.trim(),
+                        allergies: document.getElementById('cli-allergies').value.trim() || 'Nenhuma'
+                    });
+                    saveState();
+                    closeModal('client-modal');
+                    renderAll();
+                    showToast('Ficha da cliente salva!');
+                });
+            }
+
+            const srvForm = document.getElementById('service-form');
+            if (srvForm) {
+                srvForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    state.services.push({
+                        id: 'srv_' + Date.now(),
+                        name: document.getElementById('srv-name').value.trim(),
+                        price: parseFloat(document.getElementById('srv-price').value) || 0,
+                        duration: parseInt(document.getElementById('srv-duration').value) || 60,
+                        desc: document.getElementById('srv-desc').value.trim()
+                    });
+                    saveState();
+                    closeModal('service-modal');
+                    renderAll();
+                    showToast('Pacote adicionado!');
+                });
+            }
+        }
+    </script>
+</body>
+</html>
